@@ -132,7 +132,7 @@ npm start
 
 ## Notes
 
-- Contact email (`hello@inficoretech.com`), testimonials and project names are sample content — update them before publishing.
-- Phone number is intentionally left blank; address shows "India · Serving clients across India & globally".
+- Contact email (`systeminficore@gmail.com`), phone (`+91 9529961128`), testimonials and project names are sample content — update them before publishing.
+- Contact section shows the email, phone number (`+91 9529961128`), address ("India · Serving clients across India & globally") and working hours.
 
 Created in [T3 Code](https://t3.codes).
