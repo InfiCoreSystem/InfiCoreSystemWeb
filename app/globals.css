@@ -168,7 +168,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ---------- Hero ---------- */
 .hero {
-  position: relative; min-height: 100vh; display: flex; align-items: center;
+  position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center;
   padding: calc(var(--header-h) + 70px) 0 110px; overflow: hidden;
   background:
     radial-gradient(60% 55% at 82% 18%, rgba(6, 182, 212, 0.161), transparent 65%),
@@ -874,133 +874,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
    ADVANCED ANIMATION LAYER
    ============================================================ */
 
-/* ---------- Custom cursor (dot + trailing ring) ---------- */
-.cursor-dot,
-.cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  z-index: 10000;
-  opacity: 0;
-  will-change: transform;
-}
-.cursor-dot {
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #06b6d4, #3b82f6);
-  box-shadow: 0 0 14px rgba(20, 184, 166, 0.518);
-  transition: opacity 0.12s ease;
-}
-.cursor-ring {
-  width: 40px;
-  height: 40px;
-  margin: -20px 0 0 -20px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(20, 184, 166, 0.431);
-  display: grid;
-  place-items: center;
-  transition:
-    opacity 0.15s ease,
-    width 0.14s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.14s cubic-bezier(0.22, 1, 0.36, 1),
-    margin 0.14s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.16s ease,
-    border-color 0.16s ease,
-    box-shadow 0.16s ease;
-}
-.cursor-label {
-  font-family: "Sora", ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #fff;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-body.cursor-visible .cursor-dot,
-body.cursor-visible .cursor-ring {
-  opacity: 1;
-}
-.cursor-ring.hover {
-  width: 62px;
-  height: 62px;
-  margin: -31px 0 0 -31px;
-  background: rgba(20, 184, 166, 0.11);
-  border-color: rgba(20, 184, 166, 0.518);
-  box-shadow: 0 0 30px rgba(20, 184, 166, 0.431);
-}
-.cursor-ring.view {
-  width: 80px;
-  height: 80px;
-  margin: -40px 0 0 -40px;
-  background: rgba(2, 6, 23, 0.82);
-  border-color: rgba(6, 182, 212, 0.65);
-  box-shadow: 0 0 36px rgba(59, 130, 246, 0.262);
-  backdrop-filter: blur(4px);
-}
-.cursor-ring.view .cursor-label {
-  opacity: 1;
-}
-.cursor-ring.text {
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -6px;
-  background: rgba(59, 130, 246, 0.333);
-  border-color: rgba(59, 130, 246, 0.357);
-}
-.cursor-ring.down {
-  width: 30px;
-  height: 30px;
-  margin: -15px 0 0 -15px;
-}
-@media (hover: hover) and (pointer: fine) {
-  body.cursor-ready,
-  body.cursor-ready * {
-    cursor: none;
-  }
-  body.cursor-ready :is(input, textarea, select) {
-    cursor: auto;
-  }
-}
-@media (hover: none), (pointer: coarse) {
-  .cursor-dot,
-  .cursor-ring {
-    display: none;
-  }
-}
-.cursor-ripple {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 10px;
-  height: 10px;
-  margin: -5px 0 0 -5px;
-  border-radius: 50%;
-  border: 2px solid rgba(20, 184, 166, 0.493);
-  box-shadow: 0 0 18px rgba(6, 182, 212, 0.401);
-  pointer-events: none;
-  z-index: 9999;
-  animation: cursorRipple 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-@keyframes cursorRipple {
-  0% {
-    width: 10px;
-    height: 10px;
-    margin: -5px 0 0 -5px;
-    opacity: 0.9;
-  }
-  100% {
-    width: 110px;
-    height: 110px;
-    margin: -55px 0 0 -55px;
-    opacity: 0;
-  }
-}
-
 /* ---------- 3D tilt + spotlight cards ---------- */
 .tilt {
   transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
@@ -1167,9 +1040,8 @@ body.cursor-visible .cursor-ring {
   animation: gradientShift 6s linear infinite;
 }
 .type-line {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
+  display: block;
+  min-height: 2.3em;
 }
 .type-line .gradient-text {
   display: inline;
@@ -1307,10 +1179,13 @@ body.cursor-visible .cursor-ring {
 
 /* Ensure content sits above the fixed aurora layer */
 main,
-.site-header,
 .site-footer {
   position: relative;
   z-index: 1;
+}
+.site-header {
+  position: fixed;
+  z-index: 100;
 }
 .back-to-top {
   z-index: 90;
@@ -1898,12 +1773,13 @@ main,
 }
 
 @media (max-width: 1024px) {
-  .nav-toggle { display: flex; }
+  .nav-toggle { display: flex; position: relative; z-index: 130; }
   .nav {
     position: fixed;
     top: var(--header-h);
     left: 0;
     right: 0;
+    z-index: 120;
     flex-direction: column;
     align-items: stretch;
     gap: 4px;

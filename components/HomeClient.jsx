@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import CursorFX from "./CursorFX";
 import ScrollLaptop from "./ScrollLaptop";
 
 const SERVICE_TABS = [
@@ -474,19 +473,65 @@ const SEARCH_ITEMS = [
 
 const EMPTY_FORM = { name: "", email: "", phone: "", service: "", budget: "", message: "" };
 
+function HeroTypewriter() {
+  const [typed, setTyped] = useState("");
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTyped(TYPE_PHRASES[0]);
+      return;
+    }
+    let phraseIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+    let timer = null;
+
+    const loop = () => {
+      const phrase = TYPE_PHRASES[phraseIdx];
+      if (!deleting) {
+        charIdx++;
+        setTyped(phrase.slice(0, charIdx));
+        if (charIdx === phrase.length) {
+          deleting = true;
+          timer = setTimeout(loop, 1900);
+          return;
+        }
+        timer = setTimeout(loop, 65 + Math.random() * 45);
+      } else {
+        charIdx--;
+        setTyped(phrase.slice(0, charIdx));
+        if (charIdx === 0) {
+          deleting = false;
+          phraseIdx = (phraseIdx + 1) % TYPE_PHRASES.length;
+          timer = setTimeout(loop, 350);
+          return;
+        }
+        timer = setTimeout(loop, 32);
+      }
+    };
+    timer = setTimeout(loop, 700);
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <>
+      <span className="gradient-text" id="typewriter" aria-live="polite">
+        {typed}
+      </span>
+      <span className="type-caret" aria-hidden="true"></span>
+    </>
+  );
+}
+
 export default function HomeClient({ projects }) {
   const [navOpen, setNavOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [backVisible, setBackVisible] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [activeService, setActiveService] = useState(SERVICE_TABS[0].id);
-  const [serviceAuto, setServiceAuto] = useState(true);
-  const [servicePaused, setServicePaused] = useState(false);
   const [activeTech, setActiveTech] = useState(TECH_TABS[0].id);
   const [filter, setFilter] = useState("all");
   const [activeTestimonial, setActiveTestimonial] = useState(0);
-  const [testimonialPaused, setTestimonialPaused] = useState(false);
-  const [typed, setTyped] = useState("");
   const [form, setForm] = useState(EMPTY_FORM);
   const [status, setStatus] = useState({ type: "", text: "" });
   const [submitting, setSubmitting] = useState(false);
@@ -547,20 +592,6 @@ export default function HomeClient({ projects }) {
       window.removeEventListener("resize", onScroll);
     };
   }, []);
-
-  /* ---------- Auto-rotate service tabs (until the user interacts) ---------- */
-  useEffect(() => {
-    if (!serviceAuto || servicePaused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setInterval(() => {
-      if (document.hidden) return;
-      setActiveService((cur) => {
-        const idx = SERVICE_TABS.findIndex((t) => t.id === cur);
-        return SERVICE_TABS[(idx + 1) % SERVICE_TABS.length].id;
-      });
-    }, 6500);
-    return () => clearInterval(timer);
-  }, [serviceAuto, servicePaused]);
 
   /* ---------- Scroll reveal ---------- */
   useEffect(() => {
@@ -661,44 +692,6 @@ export default function HomeClient({ projects }) {
       counterObs.disconnect();
       barObs.disconnect();
     };
-  }, []);
-
-  /* ---------- Typewriter ---------- */
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setTyped(TYPE_PHRASES[0]);
-      return;
-    }
-    let phraseIdx = 0;
-    let charIdx = 0;
-    let deleting = false;
-    let timer = null;
-
-    const loop = () => {
-      const phrase = TYPE_PHRASES[phraseIdx];
-      if (!deleting) {
-        charIdx++;
-        setTyped(phrase.slice(0, charIdx));
-        if (charIdx === phrase.length) {
-          deleting = true;
-          timer = setTimeout(loop, 1900);
-          return;
-        }
-        timer = setTimeout(loop, 65 + Math.random() * 45);
-      } else {
-        charIdx--;
-        setTyped(phrase.slice(0, charIdx));
-        if (charIdx === 0) {
-          deleting = false;
-          phraseIdx = (phraseIdx + 1) % TYPE_PHRASES.length;
-          timer = setTimeout(loop, 350);
-          return;
-        }
-        timer = setTimeout(loop, 32);
-      }
-    };
-    timer = setTimeout(loop, 700);
-    return () => clearTimeout(timer);
   }, []);
 
   /* ---------- Hero particle network canvas ---------- */
@@ -831,16 +824,6 @@ export default function HomeClient({ projects }) {
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
-
-  /* ---------- Testimonials auto-rotate ---------- */
-  useEffect(() => {
-    if (testimonialPaused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setInterval(() => {
-      setActiveTestimonial((i) => (i + 1) % TESTIMONIALS.length);
-    }, 5600);
-    return () => clearInterval(timer);
-  }, [testimonialPaused]);
 
   /* ---------- Escape closes mobile nav ---------- */
   useEffect(() => {
@@ -997,7 +980,6 @@ export default function HomeClient({ projects }) {
 
   return (
     <>
-      <CursorFX />
       <div className="bg-aurora" aria-hidden="true">
         <span></span>
         <span></span>
@@ -1110,10 +1092,7 @@ export default function HomeClient({ projects }) {
               <h1 className="reveal">
                 We build digital products for
                 <span className="type-line">
-                  <span className="gradient-text" id="typewriter" aria-live="polite">
-                    {typed}
-                  </span>
-                  <span className="type-caret" aria-hidden="true"></span>
+                  <HeroTypewriter />
                 </span>
               </h1>
               <p className="lead reveal">
@@ -1193,8 +1172,6 @@ export default function HomeClient({ projects }) {
             <div
               className="tabs reveal"
               id="serviceTabs"
-              onMouseEnter={() => setServicePaused(true)}
-              onMouseLeave={() => setServicePaused(false)}
             >
               <div className="tab-list" role="tablist" aria-label="Service categories">
                 {SERVICE_TABS.map((tab) => (
@@ -1203,10 +1180,7 @@ export default function HomeClient({ projects }) {
                     className={`tab-btn${activeService === tab.id ? " active" : ""}`}
                     role="tab"
                     aria-selected={activeService === tab.id}
-                    onClick={() => {
-                      setActiveService(tab.id);
-                      setServiceAuto(false);
-                    }}
+                    onClick={() => setActiveService(tab.id)}
                   >
                     {tab.icon}
                     {tab.label}
@@ -1596,11 +1570,7 @@ export default function HomeClient({ projects }) {
               </ul>
             </div>
 
-            <div
-              className="testimonial-wrap reveal"
-              onMouseEnter={() => setTestimonialPaused(true)}
-              onMouseLeave={() => setTestimonialPaused(false)}
-            >
+            <div className="testimonial-wrap reveal">
               <div className="testimonial-slider" id="testimonialSlider">
                 {TESTIMONIALS.map((t, i) => (
                   <blockquote
