@@ -464,10 +464,17 @@ const SEARCH_ITEMS = [
   },
   {
     title: "Contact Us",
-    description: "Get a free quote — add your contact number and project details.",
+    description: "Get a free quote - add your contact number and project details.",
     href: "#contact",
     tag: "Section",
     keywords: "contact quote enquiry email phone number message support talk",
+  },
+  {
+    title: "Careers",
+    description: "Join InfiCore System. Explore open roles and grow with us.",
+    href: "/careers",
+    tag: "Page",
+    keywords: "careers jobs hiring openings work with us join team vacancy developer designer intern",
   },
 ];
 
@@ -1006,6 +1013,7 @@ export default function HomeClient({ projects }) {
             <a href="#solutions" className={activeSection === "solutions" ? "active" : undefined} onClick={() => setNavOpen(false)}>Solutions</a>
             <a href="#process" className={activeSection === "process" ? "active" : undefined} onClick={() => setNavOpen(false)}>Process</a>
             <a href="#portfolio" className={activeSection === "portfolio" ? "active" : undefined} onClick={() => setNavOpen(false)}>Portfolio</a>
+            <a href="/careers" onClick={() => setNavOpen(false)}>Careers</a>
             <a href="#contact" className={activeSection === "contact" ? "active" : undefined} onClick={() => setNavOpen(false)}>Contact</a>
             <form className="site-search" role="search" onSubmit={handleSiteSearch} ref={searchWrapRef}>
               <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
@@ -1770,6 +1778,7 @@ export default function HomeClient({ projects }) {
               <li><a href="#process">Our Process</a></li>
               <li><a href="#tech">Technologies</a></li>
               <li><a href="#portfolio">Portfolio</a></li>
+              <li><a href="/careers">Careers</a></li>
               <li><a href="#contact">Contact</a></li>
             </ul>
           </div>
