@@ -2,40 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const OPENINGS = [
-  {
-    title: "Frontend Developer (React / Next.js)",
-    type: "Full-time",
-    location: "India (Remote / Hybrid)",
-    experience: "1-4 years",
-    summary:
-      "Build fast, accessible product interfaces with React, Next.js, and modern CSS. You’ll work closely with design and backend teams to ship polished user experiences.",
-  },
-  {
-    title: "Backend Developer (Node.js)",
-    type: "Full-time",
-    location: "India (Remote / Hybrid)",
-    experience: "1-4 years",
-    summary:
-      "Design secure APIs, data models, and integrations for web and mobile products. Experience with PostgreSQL, REST APIs, and production deployments is a plus.",
-  },
-  {
-    title: "Flutter Developer",
-    type: "Full-time / Contract",
-    location: "India (Remote)",
-    experience: "1-3 years",
-    summary:
-      "Create high-quality cross-platform mobile apps with Flutter. You’ll own features from UI implementation to release-ready builds.",
-  },
-  {
-    title: "UI/UX Designer",
-    type: "Full-time / Contract",
-    location: "India (Remote)",
-    experience: "1-4 years",
-    summary:
-      "Design clean, usable interfaces for web and mobile products. You’ll create wireframes, UI systems, and developer-ready designs that feel premium and practical.",
-  },
-];
+const OPENINGS = [];
 
 const PERKS = [
   { title: "Real product work", text: "Work on real client and product builds across web, mobile, and enterprise systems." },
@@ -181,31 +148,47 @@ export default function CareersPage() {
             <div className="section-head">
               <span className="eyebrow">Open positions</span>
               <h2>Current openings</h2>
-              <p>Don’t see a perfect match? Send your profile anyway — we’re always happy to connect with good talent.</p>
+              <p>We don’t have any open positions right now. You can still share your profile for future opportunities.</p>
             </div>
 
             <div className="careers-openings">
-              {OPENINGS.map((job) => (
-                <article className="career-job-card reveal visible" key={job.title}>
-                  <div className="career-job-top">
-                    <div>
-                      <h3>{job.title}</h3>
-                      <p>{job.summary}</p>
+              {OPENINGS.length > 0 ? (
+                OPENINGS.map((job) => (
+                  <article className="career-job-card reveal visible" key={job.title}>
+                    <div className="career-job-top">
+                      <div>
+                        <h3>{job.title}</h3>
+                        <p>{job.summary}</p>
+                      </div>
+                      <a
+                        className="btn btn-ghost career-apply-btn"
+                        href={`mailto:systeminficore@gmail.com?subject=${encodeURIComponent(`Application: ${job.title}`)}`}
+                      >
+                        Apply
+                      </a>
                     </div>
-                    <a
-                      className="btn btn-ghost career-apply-btn"
-                      href={`mailto:systeminficore@gmail.com?subject=${encodeURIComponent(`Application: ${job.title}`)}`}
-                    >
-                      Apply
-                    </a>
-                  </div>
-                  <div className="career-job-meta">
-                    <span>{job.type}</span>
-                    <span>{job.location}</span>
-                    <span>{job.experience}</span>
-                  </div>
+                    <div className="career-job-meta">
+                      <span>{job.type}</span>
+                      <span>{job.location}</span>
+                      <span>{job.experience}</span>
+                    </div>
+                  </article>
+                ))
+              ) : (
+                <article className="career-job-card reveal visible career-empty-card">
+                  <h3>No current openings</h3>
+                  <p>
+                    There are no active openings at the moment. If you’d like to be considered for future roles,
+                    send your resume and portfolio to our team.
+                  </p>
+                  <a
+                    className="btn btn-primary career-apply-btn"
+                    href="mailto:systeminficore@gmail.com?subject=General%20Application%20-%20InfiCore%20System"
+                  >
+                    Send Your Profile
+                  </a>
                 </article>
-              ))}
+              )}
             </div>
           </div>
         </section>
