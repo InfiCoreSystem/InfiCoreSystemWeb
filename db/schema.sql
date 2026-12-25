@@ -1,4 +1,4 @@
--- InfiCore Technologies — PostgreSQL schema
+-- InfiCore System — PostgreSQL schema
 
 CREATE TABLE IF NOT EXISTS projects (
   id SERIAL PRIMARY KEY,

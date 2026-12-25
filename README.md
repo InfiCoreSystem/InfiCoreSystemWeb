@@ -1,8 +1,8 @@
-<img src="public/logo.png" width="64" height="64" alt="InfiCore Technologies logo">
+<img src="public/logo.png" width="64" height="64" alt="InfiCore System logo">
 
-# InfiCore Technologies — Full-Stack Website
+# InfiCore System — Full-Stack Website
 
-A full-stack company website for **InfiCore Technologies**, built with **Next.js (React)**, **Node.js API routes** and **PostgreSQL**. It showcases web, mobile app, game, AR/VR, enterprise and e-governance development services.
+A full-stack company website for **InfiCore System**, built with **Next.js (React)**, **Node.js API routes** and **PostgreSQL**. It showcases web, mobile app, game, AR/VR, enterprise and e-governance development services.
 
 ## Tech Stack
 

@@ -1,4 +1,4 @@
--- InfiCore Technologies — seed portfolio projects
+-- InfiCore System — seed portfolio projects
 -- Safe to run repeatedly (upserts by slug).
 
 INSERT INTO projects (slug, title, description, categories, badge, image, art_class, tags, sort_order) VALUES

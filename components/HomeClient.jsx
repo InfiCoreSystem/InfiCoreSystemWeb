@@ -1012,10 +1012,10 @@ export default function HomeClient({ projects }) {
       {/* Header */}
       <header className={`site-header${scrolled ? " scrolled" : ""}`} id="header">
         <div className="container nav-wrap">
-          <a href="#home" className="brand" aria-label="InfiCore Technologies home">
+          <a href="#home" className="brand" aria-label="InfiCore System home">
             <img src="/logo.png" alt="" width="40" height="40" />
             <span className="brand-text">
-              InfiCore<small>Technologies</small>
+              InfiCore<small>System</small>
             </span>
           </a>
 
@@ -1117,7 +1117,7 @@ export default function HomeClient({ projects }) {
                 </span>
               </h1>
               <p className="lead reveal">
-                InfiCore Technologies is a web, mobile app, game and enterprise software development
+                InfiCore System is a web, mobile app, game and enterprise software development
                 company helping government departments, startups and established brands design, launch
                 and scale products people love to use.
               </p>
@@ -1768,7 +1768,7 @@ export default function HomeClient({ projects }) {
             <a href="#home" className="brand">
               <img src="/logo.png" alt="" width="36" height="36" />
               <span className="brand-text">
-                InfiCore<small>Technologies</small>
+                InfiCore<small>System</small>
               </span>
             </a>
             <p>
@@ -1822,7 +1822,7 @@ export default function HomeClient({ projects }) {
           </div>
         </div>
         <div className="container footer-bottom">
-          <span>© {year} InfiCore Technologies. All rights reserved.</span>
+          <span>© {year} InfiCore System. All rights reserved.</span>
           <span>Built with care for the public good.</span>
         </div>
       </footer>

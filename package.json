@@ -2,7 +2,7 @@
   "name": "inficore-technologies",
   "version": "1.0.0",
   "private": true,
-  "description": "InfiCore Technologies — Next.js + Node.js + PostgreSQL company website",
+  "description": "InfiCore System — Next.js + Node.js + PostgreSQL company website",
   "scripts": {
     "dev": "next dev -p 8080",
     "build": "next build",

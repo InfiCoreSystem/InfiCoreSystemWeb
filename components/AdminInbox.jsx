@@ -358,11 +358,11 @@ export default function AdminInbox() {
   return (
     <main className="admin-page">
       <header className="admin-topbar">
-        <a className="brand" href="/" aria-label="InfiCore Technologies home">
-          <img src="/logo.png" width="44" height="44" alt="InfiCore Technologies logo" />
+        <a className="brand" href="/" aria-label="InfiCore System home">
+          <img src="/logo.png" width="44" height="44" alt="InfiCore System logo" />
           <span className="brand-text">
             InfiCore
-            <small>Technologies</small>
+            <small>System</small>
           </span>
         </a>
         <div className="admin-topbar-actions">
