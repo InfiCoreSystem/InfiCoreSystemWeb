@@ -33,7 +33,7 @@
 *::after { box-sizing: border-box; }
 
 html {
-  scroll-behavior: auto;
+  scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 16px);
 }
 
