@@ -2334,3 +2334,11 @@ main,
   .laptop-lid { transform: rotateX(0deg) !important; transition: none; }
   .laptop-aura { opacity: 0.7; }
 }
+
+/* Hide the Netlify edge-injected "Powered by Netlify" badge / HUD toolbar */
+#nl-badge-frame,
+#nl-hud-frame {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
