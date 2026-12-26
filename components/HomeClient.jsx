@@ -835,7 +835,7 @@ export default function HomeClient({ projects }) {
       return;
     }
     const target = document.getElementById(item.href.replace("#", ""));
-    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
   };
 
   const handleSiteSearch = (e) => {
@@ -916,7 +916,7 @@ export default function HomeClient({ projects }) {
   };
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
   };
 
   const currentService = SERVICE_TABS.find((t) => t.id === activeService) || SERVICE_TABS[0];
