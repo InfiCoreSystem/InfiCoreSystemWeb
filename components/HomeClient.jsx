@@ -895,7 +895,7 @@ export default function HomeClient({ projects }) {
         message: form.message,
       });
 
-      const res = await fetch("/", {
+      const res = await fetch("/netlify-contact-form.html", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: body.toString(),
@@ -1521,6 +1521,7 @@ export default function HomeClient({ projects }) {
               id="contactForm"
               name="contact"
               method="POST"
+              action="/netlify-contact-form.html"
               data-netlify="true"
               data-netlify-honeypot="bot-field"
               onSubmit={handleContactSubmit}
