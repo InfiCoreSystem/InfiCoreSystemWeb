@@ -51,9 +51,9 @@ export default function CareersPage() {
 
           <nav className={`nav${navOpen ? " open" : ""}`} id="primaryNav" aria-label="Primary">
             <a href="/" onClick={() => setNavOpen(false)}>Home</a>
+            <a href="/about" onClick={() => setNavOpen(false)}>About Us</a>
             <a href="/#services" onClick={() => setNavOpen(false)}>Services</a>
             <a href="/#solutions" onClick={() => setNavOpen(false)}>Solutions</a>
-            <a href="/about" onClick={() => setNavOpen(false)}>About Us</a>
             <a href="/careers" className="active" onClick={() => setNavOpen(false)}>Careers</a>
             <a href="/#contact" onClick={() => setNavOpen(false)}>Contact</a>
             <a href="/#contact" className="nav-cta" onClick={() => setNavOpen(false)}>Get a Quote</a>

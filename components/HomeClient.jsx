@@ -947,9 +947,9 @@ export default function HomeClient({ projects }) {
 
           <nav className={`nav${navOpen ? " open" : ""}`} id="primaryNav" aria-label="Primary">
             <a href="#home" className={activeSection === "home" ? "active" : undefined} onClick={() => setNavOpen(false)}>Home</a>
+            <a href="/about" onClick={() => setNavOpen(false)}>About Us</a>
             <a href="#services" className={activeSection === "services" ? "active" : undefined} onClick={() => setNavOpen(false)}>Services</a>
             <a href="#solutions" className={activeSection === "solutions" ? "active" : undefined} onClick={() => setNavOpen(false)}>Solutions</a>
-            <a href="/about" onClick={() => setNavOpen(false)}>About Us</a>
             <a href="/careers" onClick={() => setNavOpen(false)}>Careers</a>
             <a href="#contact" className={activeSection === "contact" ? "active" : undefined} onClick={() => setNavOpen(false)}>Contact</a>
             <form className="site-search" role="search" onSubmit={handleSiteSearch} ref={searchWrapRef}>
