@@ -430,7 +430,7 @@ const SEARCH_ITEMS = [
   },
 ];
 
-const EMPTY_FORM = { name: "", email: "", phone: "", service: "", budget: "", message: "" };
+const EMPTY_FORM = { name: "", email: "", phone: "", service: "", budget: "", message: "", "bot-field": "" };
 
 function HeroTypewriter() {
   const [typed, setTyped] = useState("");
@@ -863,32 +863,55 @@ export default function HomeClient({ projects }) {
     e.preventDefault();
     if (submitting) return;
     setStatus({ type: "", text: "" });
+
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const phone = form.phone.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    if (!name) {
+      setStatus({ type: "error", text: "Please enter your full name." });
+      return;
+    }
+    if (!phone) {
+      setStatus({ type: "error", text: "Please enter your contact number." });
+      return;
+    }
+    if (!email || !emailOk) {
+      setStatus({ type: "error", text: "Please enter a valid email address." });
+      return;
+    }
+
     setSubmitting(true);
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          phone: form.phone,
-          service: form.service,
-          budget: form.budget,
-          message: form.message,
-        }),
+      const body = new URLSearchParams({
+        "form-name": "contact",
+        "bot-field": form["bot-field"] || "",
+        name,
+        email,
+        phone,
+        service: form.service,
+        budget: form.budget,
+        message: form.message,
       });
-      const data = await res.json().catch(() => ({}));
+
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString(),
+      });
+
       if (!res.ok) {
-        setStatus({ type: "error", text: data.error || "Please check your details and try again." });
-        return;
+        throw new Error("Form submission failed");
       }
+
       setStatus({
         type: "success",
-        text: "Thank you! Your enquiry has been received — we'll reply within one business day.",
+        text: "Thank you! Your enquiry has been received - we'll reply within one business day.",
       });
       setForm(EMPTY_FORM);
     } catch {
-      setStatus({ type: "error", text: "Network error — please try again." });
+      setStatus({ type: "error", text: "Something went wrong. Please try again." });
     } finally {
       setSubmitting(false);
     }
@@ -1493,7 +1516,23 @@ export default function HomeClient({ projects }) {
               </ul>
             </div>
 
-            <form className="contact-form reveal" id="contactForm" onSubmit={handleContactSubmit} noValidate>
+            <form
+              className="contact-form reveal"
+              id="contactForm"
+              name="contact"
+              method="POST"
+              data-netlify="true"
+              data-netlify-honeypot="bot-field"
+              onSubmit={handleContactSubmit}
+              noValidate
+            >
+              <input type="hidden" name="form-name" value="contact" />
+              <p className="sr-only" aria-hidden="true">
+                <label>
+                  Don&apos;t fill this out if you&apos;re human:{" "}
+                  <input name="bot-field" tabIndex={-1} autoComplete="off" value={form["bot-field"]} onChange={onFieldChange} />
+                </label>
+              </p>
               <div className="field-row">
                 <div className="field">
                   <label htmlFor="name">Full name</label>
