@@ -2472,3 +2472,113 @@ main,
   .career-job-card { padding: 22px; }
   .careers-hero-card-inner { padding: 22px; }
 }
+
+/* ============================================================
+   Motion graphic (lightweight CSS/SVG animation)
+   ============================================================ */
+.motion-graphic {
+  position: relative;
+  width: min(100%, 420px);
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  pointer-events: none;
+}
+.motion-graphic svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 18px 40px rgba(6, 182, 212, 0.18));
+}
+.hero-motion-graphic {
+  position: absolute;
+  top: 0;
+  right: -10px;
+  width: min(78%, 340px);
+  opacity: 0.9;
+  z-index: 1;
+}
+.hero-visual .laptop-hero { z-index: 2; }
+.hero-visual .metric-card,
+.hero-visual .badge-card { z-index: 3; }
+.mg-spin-slow {
+  transform-origin: 210px 210px;
+  animation: mgSpin 26s linear infinite;
+}
+.mg-spin-rev {
+  transform-origin: 210px 210px;
+  animation: mgSpinRev 18s linear infinite;
+}
+.mg-float {
+  transform-origin: 210px 210px;
+  animation: mgFloat 7s ease-in-out infinite;
+}
+.mg-orbit {
+  transform-origin: 210px 210px;
+  animation: mgSpin 10s linear infinite;
+}
+.mg-orbit-b {
+  animation-duration: 14s;
+  animation-direction: reverse;
+}
+.mg-pulse {
+  transform-origin: 210px 210px;
+  animation: mgPulse 2.4s ease-in-out infinite;
+}
+.motion-graphic-badge {
+  position: absolute;
+  left: 10%;
+  bottom: 10%;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid rgba(94, 234, 212, 0.18);
+  color: #cbd5e1;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.24);
+}
+.motion-graphic-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #2dd4bf;
+  box-shadow: 0 0 0 6px rgba(45, 212, 191, 0.12);
+}
+@keyframes mgSpin { to { transform: rotate(360deg); } }
+@keyframes mgSpinRev { to { transform: rotate(-360deg); } }
+@keyframes mgFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+@keyframes mgPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.35); opacity: 0.45; }
+}
+
+@media (max-width: 760px) {
+  .hero-motion-graphic {
+    right: 0;
+    width: min(72%, 280px);
+    opacity: 0.75;
+  }
+  .motion-graphic-badge { font-size: 0.68rem; padding: 8px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mg-spin-slow, .mg-spin-rev, .mg-float, .mg-orbit, .mg-pulse {
+    animation: none !important;
+  }
+}
+
+.about-motion-graphic {
+  margin-top: 28px;
+  max-width: 320px;
+}
+.about-motion-graphic .motion-graphic { width: 100%; }
+@media (max-width: 760px) {
+  .about-motion-graphic { max-width: 260px; margin-inline: auto; }
+}

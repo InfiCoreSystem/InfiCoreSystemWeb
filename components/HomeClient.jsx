@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import MotionGraphic from "./MotionGraphic";
 import ScrollLaptop from "./ScrollLaptop";
 
 const SERVICE_TABS = [
@@ -275,41 +276,6 @@ const GOV_PROJECTS = [
   },
 ];
 
-const PROCESS_STEPS = [
-  {
-    phase: "Phase 01",
-    title: "Research & Strategy",
-    text: "We start by understanding your users, compliance needs and business goals.",
-    points: [
-      "Stakeholder interviews & product planning",
-      "Feature list development & prioritisation",
-      "User flow definition and roadmap",
-    ],
-  },
-  {
-    phase: "Phase 02",
-    title: "Product Design",
-    text: "Accessible, brand-consistent interfaces validated with real users before a line of code.",
-    points: ["Brand & visual language", "UX/UI design and design system", "Interactive clickable prototype"],
-  },
-  {
-    phase: "Phase 03",
-    title: "Engineering",
-    text: "Agile sprints with secure coding, continuous testing and integration with existing systems.",
-    points: ["Backend & API development", "Mobile app and web platform build", "QA testing, security review & analytics"],
-  },
-  {
-    phase: "Phase 04",
-    title: "Launch & Growth",
-    text: "Deployment, staff training and continuous improvement backed by clear SLAs.",
-    points: [
-      "App Store / Play Store setup & approvals",
-      "Ongoing measurement & prioritisation",
-      "Agile planning & release management",
-    ],
-  },
-];
-
 const PRICING = [
   {
     tag: "Flexible",
@@ -421,13 +387,6 @@ const SEARCH_ITEMS = [
     keywords: "government e-governance egovernance public sector citizen portal tender",
   },
   {
-    title: "Delivery Process",
-    description: "From discovery to launch and continuous support.",
-    href: "#process",
-    tag: "Section",
-    keywords: "process timeline delivery discovery design develop launch support",
-  },
-  {
     title: "Technologies",
     description: "Our stack: React, Next.js, Node.js, PostgreSQL and more.",
     href: "#tech",
@@ -449,18 +408,11 @@ const SEARCH_ITEMS = [
     keywords: "engagement models pricing hire hourly part time full time dedicated",
   },
   {
-    title: "Portfolio",
-    description: "Selected projects delivered for government and enterprise clients.",
-    href: "#portfolio",
-    tag: "Section",
-    keywords: "portfolio projects work case studies government mobile web",
-  },
-  {
-    title: "About InfiCore",
-    description: "Who we are and why teams choose us.",
-    href: "#about",
-    tag: "Section",
-    keywords: "about company team why choose us testimonials reviews",
+    title: "About Us",
+    description: "Learn about InfiCore System, our mission, and how we work.",
+    href: "/about",
+    tag: "Page",
+    keywords: "about us company team mission who we are story values",
   },
   {
     title: "Contact Us",
@@ -537,7 +489,6 @@ export default function HomeClient({ projects }) {
   const [activeSection, setActiveSection] = useState("");
   const [activeService, setActiveService] = useState(SERVICE_TABS[0].id);
   const [activeTech, setActiveTech] = useState(TECH_TABS[0].id);
-  const [filter, setFilter] = useState("all");
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [form, setForm] = useState(EMPTY_FORM);
   const [status, setStatus] = useState({ type: "", text: "" });
@@ -552,12 +503,11 @@ export default function HomeClient({ projects }) {
   const canvasRef = useRef(null);
   const heroRef = useRef(null);
   const heroGlowRef = useRef(null);
-  const timelineRef = useRef(null);
   const searchWrapRef = useRef(null);
 
   /* ---------- Header scroll state, progress bar, active nav, back-to-top ---------- */
   useEffect(() => {
-    const ids = ["services", "solutions", "process", "portfolio", "contact"];
+    const ids = ["home", "services", "solutions", "contact"];
     const onScroll = () => {
       const y = window.scrollY;
       const docH = document.documentElement.scrollHeight - window.innerHeight;
@@ -572,19 +522,6 @@ export default function HomeClient({ projects }) {
         if (el && el.getBoundingClientRect().top <= 140) current = id;
       }
       setActiveSection(current);
-
-      // Scroll-driven process timeline: fill line + light up steps
-      const tl = timelineRef.current;
-      if (tl) {
-        const rect = tl.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, (window.innerHeight * 0.62 - rect.top) / rect.height));
-        tl.style.setProperty("--progress", p.toFixed(4));
-        const items = tl.querySelectorAll(".timeline-item");
-        for (const item of items) {
-          const r = item.getBoundingClientRect();
-          item.classList.toggle("lit", r.top + 34 < window.innerHeight * 0.62);
-        }
-      }
 
       // Gentle parallax on the hero glow as you scroll away
       if (heroGlowRef.current && y < window.innerHeight * 1.5) {
@@ -1009,10 +946,10 @@ export default function HomeClient({ projects }) {
           </a>
 
           <nav className={`nav${navOpen ? " open" : ""}`} id="primaryNav" aria-label="Primary">
+            <a href="#home" className={activeSection === "home" ? "active" : undefined} onClick={() => setNavOpen(false)}>Home</a>
             <a href="#services" className={activeSection === "services" ? "active" : undefined} onClick={() => setNavOpen(false)}>Services</a>
             <a href="#solutions" className={activeSection === "solutions" ? "active" : undefined} onClick={() => setNavOpen(false)}>Solutions</a>
-            <a href="#process" className={activeSection === "process" ? "active" : undefined} onClick={() => setNavOpen(false)}>Process</a>
-            <a href="#portfolio" className={activeSection === "portfolio" ? "active" : undefined} onClick={() => setNavOpen(false)}>Portfolio</a>
+            <a href="/about" onClick={() => setNavOpen(false)}>About Us</a>
             <a href="/careers" onClick={() => setNavOpen(false)}>Careers</a>
             <a href="#contact" className={activeSection === "contact" ? "active" : undefined} onClick={() => setNavOpen(false)}>Contact</a>
             <form className="site-search" role="search" onSubmit={handleSiteSearch} ref={searchWrapRef}>
@@ -1128,6 +1065,7 @@ export default function HomeClient({ projects }) {
             <div className="hero-visual reveal" aria-hidden="true">
               <div className="orb orb-1"></div>
               <div className="orb orb-2"></div>
+              <MotionGraphic className="hero-motion-graphic" />
 
               <ScrollLaptop mode="hero" />
 
@@ -1348,39 +1286,6 @@ export default function HomeClient({ projects }) {
           </div>
         </section>
 
-        {/* Process */}
-        <section className="section section-alt" id="process">
-          <div className="container">
-            <div className="section-head reveal">
-              <span className="eyebrow">How we work</span>
-              <h2>Elegant solutions built on proven methodologies</h2>
-              <p>
-                A transparent four-phase workflow keeps every stakeholder aligned — with weekly demos and
-                documented handovers.
-              </p>
-            </div>
-
-            <ol className="timeline" ref={timelineRef}>
-              <li className="timeline-progress" aria-hidden="true"></li>
-              {PROCESS_STEPS.map((step) => (
-                <li className="timeline-item reveal" key={step.phase}>
-                  <div className="timeline-dot"></div>
-                  <div className="timeline-card">
-                    <span>{step.phase}</span>
-                    <h3>{step.title}</h3>
-                    <p>{step.text}</p>
-                    <ul className="phase-points">
-                      {step.points.map((pt) => (
-                        <li key={pt}>{pt}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
         {/* Tech stack */}
         <section className="section" id="tech">
           <div className="container">
@@ -1474,70 +1379,6 @@ export default function HomeClient({ projects }) {
           </div>
         </section>
 
-        {/* Portfolio */}
-        <section className="section" id="portfolio">
-          <div className="container">
-            <div className="section-head reveal">
-              <span className="eyebrow">Selected work</span>
-              <h2>Projects we have delivered</h2>
-              <p>
-                Explore a snapshot of platforms built across public sector, mobile, web and immersive
-                experiences.
-              </p>
-            </div>
-
-            <div className="filter-bar reveal" role="tablist" aria-label="Project filters">
-              {FILTERS.map((f) => (
-                <button
-                  key={f.id}
-                  className={`filter-btn${filter === f.id ? " active" : ""}`}
-                  data-filter={f.id}
-                  role="tab"
-                  aria-selected={filter === f.id}
-                  onClick={() => setFilter(f.id)}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="portfolio-grid" id="portfolioGrid">
-              {projects.map((p) => {
-                const hidden = filter !== "all" && !p.categories.includes(filter);
-                return (
-                  <article
-                    className={`project-card reveal tilt${hidden ? " hidden" : ""}`}
-                    data-cat={p.categories.join(" ")}
-                    data-tilt
-                    data-cursor="view"
-                    key={p.slug}
-                  >
-                    <div className={`project-art ${p.artClass}`}>
-                      <img
-                        src={p.image}
-                        alt={`${p.title} illustration`}
-                        loading="lazy"
-                        width="800"
-                        height="480"
-                      />
-                      <span className="art-badge">{p.badge}</span>
-                    </div>
-                    <div className="project-body">
-                      <h3>{p.title}</h3>
-                      <p>{p.description}</p>
-                      <ul className="tag-list">
-                        {p.tags.map((t) => (
-                          <li key={t}>{t}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
         {/* Tech marquee */}
         <section className="marquee-section" aria-label="Technologies we use">
           <div className="marquee">
@@ -1576,6 +1417,9 @@ export default function HomeClient({ projects }) {
                 <li>Post-launch maintenance with defined SLAs</li>
                 <li>Flexible hiring models to match your budget</li>
               </ul>
+              <div className="about-motion-graphic">
+                <MotionGraphic />
+              </div>
             </div>
 
             <div className="testimonial-wrap reveal">
@@ -1773,11 +1617,11 @@ export default function HomeClient({ projects }) {
           <div>
             <h4>Company</h4>
             <ul>
+              <li><a href="/">Home</a></li>
               <li><a href="#solutions">Industry Solutions</a></li>
               <li><a href="#government">Government Projects</a></li>
-              <li><a href="#process">Our Process</a></li>
+              <li><a href="/about">About Us</a></li>
               <li><a href="#tech">Technologies</a></li>
-              <li><a href="#portfolio">Portfolio</a></li>
               <li><a href="/careers">Careers</a></li>
               <li><a href="#contact">Contact</a></li>
             </ul>
